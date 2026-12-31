@@ -8,6 +8,7 @@ const numberButtons = document.querySelectorAll('.number');
 const operatorButtons = document.querySelectorAll('.operator');
 const equalsButton = document.querySelector('#equals');
 const clearButton = document.querySelector('#clear');
+const decimalButton = document.querySelector('.decimal');
 
 function appendNumber (digit) {
     if (resultShown === true && operator === '') {
@@ -52,8 +53,8 @@ function evaluate() {
     }
 
     if (firstNumber !== '' && secondNumber !== '' && operator !== '') {
-        const result = operate(parseFloat(firstNumber), parseFloat(secondNumber), operator);
-        display.textContent = roundResult(result);
+        const result = roundResult(operate(parseFloat(firstNumber), parseFloat(secondNumber), operator));
+        display.textContent = result;
         firstNumber = result.toString();
         secondNumber = '';
         operator = '';
@@ -70,6 +71,27 @@ clearButton.addEventListener('click', () => {
     resultShown = false;
     display.textContent = '';
 });
+
+function appendDecimal() {
+    if (resultShown === true && operator === '') {
+        firstNumber = '';
+    }
+    resultShown = false;
+
+    if (operator === '') {
+        if (!firstNumber.includes('.')) {
+            firstNumber += firstNumber === '' ? '0.' : '.';
+            display.textContent = firstNumber;
+        }
+    } else {
+        if (!secondNumber.includes('.')) {
+            secondNumber += secondNumber === '' ? '0.' : '.';
+            display.textContent = secondNumber;
+        }
+    }
+}
+
+decimalButton.addEventListener('click', appendDecimal);
 
 function operate (a , b, operator) {
     switch (operator) {

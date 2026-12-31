@@ -67,3 +67,7 @@ button:active {
   background: #2f7d6d;
   color: #fff;
 }
+
+#clear{
+  grid-column: span 4;
+}
