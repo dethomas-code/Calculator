@@ -44,7 +44,7 @@ function chooseOperator(symbol) {
 
 operatorButtons.forEach(button => {
     button.addEventListener('click', () => chooseOperator(button.textContent));
-}
+});
 
 function evaluate() {
     if (operator === "/" && parseFloat(secondNumber) === 0) {
