@@ -47,12 +47,13 @@ function evaluate() {
         firstNumber = '';
         secondNumber = '';
         operator = '';
+        resultShown = true;
         return;
     }
 
     if (firstNumber !== '' && secondNumber !== '' && operator !== '') {
         const result = operate(parseFloat(firstNumber), parseFloat(secondNumber), operator);
-        display.textContent = result;
+        display.textContent = roundResult(result);
         firstNumber = result.toString();
         secondNumber = '';
         operator = '';
@@ -83,6 +84,10 @@ function operate (a , b, operator) {
         default:
             return null;
     }
+}
+
+function roundResult (number) {
+    return Math.round(number * 100000000) / 100000000;
 }
 
 function add (a, b) {
