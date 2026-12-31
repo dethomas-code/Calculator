@@ -1,6 +1,7 @@
 let firstNumber = '';
 let secondNumber = '';
 let operator = '';
+let resultShown = false;
 
 const display = document.querySelector('#display');
 const numberButtons = document.querySelectorAll('.number');
@@ -9,6 +10,11 @@ const equalsButton = document.querySelector('#equals');
 const clearButton = document.querySelector('#clear');
 
 function appendNumber (digit) {
+    if (resultShown === true && operator === '') {
+        firstNumber = '';
+    }
+    resultShown = false;
+
     if (operator === '') {
         firstNumber += digit;
         display.textContent = firstNumber;
@@ -27,25 +33,40 @@ numberButtons.forEach(button => {
 operatorButtons.forEach(button => {
     button.addEventListener('click', () => {
         if (firstNumber !== '') {
-            operator = button.textContent;
+            evaluate();
+            if (firstNumber !== '') {
+                operator = button.textContent;
+            }
         }
     });
 });
 
-equalsButton.addEventListener('click', () => {
+function evaluate() {
+    if (operator === "/" && parseFloat(secondNumber) === 0) {
+        display.textContent = 'Nice try! 😏';
+        firstNumber = '';
+        secondNumber = '';
+        operator = '';
+        return;
+    }
+
     if (firstNumber !== '' && secondNumber !== '' && operator !== '') {
         const result = operate(parseFloat(firstNumber), parseFloat(secondNumber), operator);
         display.textContent = result;
         firstNumber = result.toString();
         secondNumber = '';
         operator = '';
+        resultShown = true;
     }
-});
+}
+
+equalsButton.addEventListener('click', evaluate);
 
 clearButton.addEventListener('click', () => {
     firstNumber = '';
     secondNumber = '';
     operator = '';
+    resultShown = false;
     display.textContent = '';
 });
 
